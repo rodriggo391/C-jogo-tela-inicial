@@ -1,0 +1,47 @@
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+
+public class MainMenu : MonoBehaviour
+{
+    public Button startButton;
+    public Button heroesButton;
+    public Button shopButton;
+    public Button settingsButton;
+    public Image banner;
+    public Text titleText;
+
+    void Start()
+    {
+        // Estilo do banner
+        banner.color = new Color(0.9f, 0.8f, 0.3f, 1f); // dourado suave
+        titleText.text = "Fantasy Quest";
+        titleText.color = new Color(0.2f, 0.6f, 1f, 1f); // azul cristalino
+
+        // Ações dos botões
+        startButton.onClick.AddListener(StartGame);
+        heroesButton.onClick.AddListener(OpenHeroes);
+        shopButton.onClick.AddListener(OpenShop);
+        settingsButton.onClick.AddListener(OpenSettings);
+    }
+
+    void StartGame()
+    {
+        SceneManager.LoadScene("BattleScene");
+    }
+
+    void OpenHeroes()
+    {
+        SceneManager.LoadScene("HeroSelection");
+    }
+
+    void OpenShop()
+    {
+        Debug.Log("Abrindo loja...");
+    }
+
+    void OpenSettings()
+    {
+        Debug.Log("Abrindo configurações...");
+    }
+}
